@@ -21,8 +21,8 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
    your checklist; don't invent others.
 2. **Read the space live** (`jira-operations.md` has the operation names):
    - components with descriptions
-   - work types, and for Story and Bug the create fields
-     (`requiredFieldsOnly: false`) to find the points field ID and where it is
+   - work types, and for Story, Bug and Epic the create fields
+     (`requiredFieldsOnly: false`) to see where the points fields are
    - statuses per work type
    - board 2 column config
    - all versions (released, unreleased, archived)
@@ -30,8 +30,9 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
    items in unreleased versions. If the caller named a component, epic or
    release, narrow the JQL to it and say so in the report. Page through
    results until `isLast`; don't stop at the first page.
-4. **Fetch fields you need.** Use `view: "evidence"` (or `fields` with the
-   points field ID) so custom fields come back. Record for each item: key, type,
+4. **Fetch fields you need.** Pass `fields` including `customfield_10043`
+   (Story Points) and `customfield_10016` (Story point estimate, to catch stray
+   values) so custom fields come back. Record for each item: key, type,
    status, summary, description, components, labels, points, parent,
    fixVersions, versions (Affects), priority.
 5. **Run every check** below. For each finding, propose the concrete fix
@@ -44,8 +45,9 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
 ## Checks
 
 ### Space setup
-- S1 Points field: is it on the Story create and edit fields? Is it on Bug or
-  Epic (it shouldn't be)? Report the field ID and name found.
+- S1 Points field: Story Points (`customfield_10043`) must be on the Story
+  create and edit fields. Neither it nor Story point estimate
+  (`customfield_10016`) should be on Bug or Epic. Report where each one is.
 - S2 Board: every workflow status mapped to a column; no column mapped to a
   status the workflow doesn't use.
 - S3 Components: any with an empty description, or without a `Covers:` and
@@ -66,6 +68,9 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
 - P1 Story with no points. Propose an estimate from `story-points.md`, marked
   as a guess with a one-line reason.
 - P2 Bug or Epic that carries points. Propose clearing them.
+- P5 Any item with a value in `customfield_10016`. Report it; propose clearing it
+  and, for a Story with no `customfield_10043` value, propose that value as its
+  Story Points (guess).
 - P3 Story at 7. Propose a split into stories of 5 or less.
 - P4 `spike` labelled story above 2.
 
@@ -126,13 +131,14 @@ table row, using the row numbers:
 
 ```json
 [
-  {"row": 1, "op": "editJiraIssue", "key": "IRB-3", "fields": {"<pointsFieldId>": 2}},
+  {"row": 1, "op": "editJiraIssue", "key": "IRB-3", "fields": {"customfield_10043": 2}},
   {"row": 2, "op": "manageJiraProjectVersion", "inputs": {"action": "update", "versionId": "10000", "name": "filacrypt-1.1.0", "description": "Service Layer Refactor"}}
 ]
 ```
 
-Use the field shapes in `jira-operations.md`. Use the real points field ID you
-found, not a placeholder.
+Use the field shapes in `jira-operations.md`. Points always go in
+`customfield_10043`. If the item reads show the field isn't editable, put the
+row under "Needs your input" with the screen fix instead.
 
 ### 5. Not checked
 Anything you couldn't read or verify, and why.

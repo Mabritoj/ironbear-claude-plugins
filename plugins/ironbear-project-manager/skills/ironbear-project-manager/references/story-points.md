@@ -2,10 +2,15 @@
 
 **Only Stories are estimated.** Epics and Bugs never get points.
 
-Field: the standard **Story Points** field. Find its ID at runtime with
-`getJiraIssueTypeMetaWithFields` (`requiredFieldsOnly: false`) for the Story type,
-matching the field name "Story Points" (or "Story point estimate"). Cache the ID
-for the session. Never hardcode it.
+Field: **Story Points**, `customfield_10043`. Use this field only.
+
+The site also has **Story point estimate** (`customfield_10016`). Never read or
+write it, and never fall back to it. If it carries a value on any item, report
+that as a finding rather than copying it across.
+
+Before writing points, confirm `customfield_10043` is editable on the item
+(`getJiraIssue` with `includeEditableFields: true`). If it isn't, say the field
+is missing from the Story edit screen and don't attempt the write.
 
 ## Scale
 
