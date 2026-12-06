@@ -17,7 +17,7 @@ call, beside `name` and `inputs`. Space key: `IRB`.
 |---|---|---|
 | Components with descriptions | `listJiraProjectComponents` | `projectIdOrKey: "IRB"` |
 | Work types | `listJiraProjectIssueTypesMetadata` | `projectIdOrKey` |
-| Fields for a work type (find story points ID) | `getJiraIssueTypeMetaWithFields` | `projectIdOrKey`, `issueTypeId`, `requiredFieldsOnly: false` |
+| Fields for a work type (check where the points field is) | `getJiraIssueTypeMetaWithFields` | `projectIdOrKey`, `issueTypeId`, `requiredFieldsOnly: false` |
 | Statuses per work type | `listJiraStatuses` | `mode: "project"`, `projectKey: "IRB"` |
 | Versions | `getJiraProjectVersions` | `projectIdOrKey`, optional `status: ["unreleased"]`, `query` |
 | Valid transitions for an item | `listJiraIssueTransitions` | `issueIdOrKey`, `expand: "transitions.fields"` when a screen may need fields |
@@ -51,7 +51,7 @@ Primary read tools: `getJiraIssue`, `searchJiraIssuesUsingJql`.
 - `fixVersions` / `versions` (Affects versions): `[{"name": "filacrypt-1.1.0"}]`
 - `labels`: `["tech-debt", "infra"]`
 - `parent`: `{"key": "IRB-1"}`
-- story points: a number on the field ID found at runtime (not hardcoded)
+- story points: `{"customfield_10043": 2}` (Story Points; never `customfield_10016`)
 
 Custom fields only appear in issue reads with `view: "evidence"` or `"full"`,
 under `fields.customFields`.
