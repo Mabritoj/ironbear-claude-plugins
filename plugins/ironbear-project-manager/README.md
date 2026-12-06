@@ -26,7 +26,6 @@ One skill, `skills/ironbear-project-manager/`:
 | `SKILL.md` | Rules and workflows (create, bug intake, epic breakdown, releases, transitions, hygiene sweep) |
 | `references/jira-operations.md` | MCP operation names, risk tiers, field shapes |
 | `references/config.md` | Space facts, status mapping, release prefixes, known setup issues |
-| `references/components.md` | Component descriptions (paste into Jira; also the fallback for matching) |
 | `references/labels.yaml` | Label library with signals and exclusions |
 | `references/story-points.md` | 1 / 2 / 5 / 7 scale and estimating rules |
 | `references/templates.md` | Epic, story and bug templates; bug intake checklist |

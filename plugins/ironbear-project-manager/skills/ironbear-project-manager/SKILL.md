@@ -19,7 +19,6 @@ stay trustworthy without manual cleanup.
 | Estimating | `references/story-points.md` |
 | Writing descriptions, bug intake | `references/templates.md` |
 | Creating, filling or shipping a release | `references/releases.md` |
-| Matching a request to a component when Jira's descriptions are empty | `references/components.md` |
 
 Load only what the request needs. Creating a story usually needs operations,
 config, labels, story points and templates.
@@ -55,8 +54,9 @@ config, labels, story points and templates.
    - **Type**: Epic (multi-week outcome, gets children), Story (a deliverable
      change), Bug (something that worked or should work and doesn't). There is
      no Task type in IRB; small chores are Stories.
-   - **Component**: match the request against component descriptions (live,
-     else `components.md`). Use the "Not" lines to break ties. Exactly one
+   - **Component**: match the request against the live component descriptions
+     (each has a "Covers:" and a "Not:" part). Use the "Not" part to break ties.
+     If a description is empty, say so and ask rather than guess. Exactly one
      component per item; if work truly spans two, split it into two items.
    - **Labels**: zero to three from `labels.yaml`, following its `signals`,
      `applies_to` and `excludes`.
@@ -127,7 +127,8 @@ and any library additions being proposed. For transitions, use columns
   (`config.md`, known issues). Create the item without points only if the user
   agrees, and list it in the report as needing an estimate.
 - A component the request clearly needs does not exist: propose it with a
-  description draft. Components can't be created through the MCP; the user adds
-  it in Space settings > Components.
+  description draft in the same `Covers: ... Not: ...` format as the existing
+  ones (Jira limits descriptions to about 255 characters). Components can't be
+  created through the MCP; the user adds it in Space settings > Components.
 - Atlassian MCP not connected: say so plainly and stop; don't fall back to
   writing a list in chat as if it were done.

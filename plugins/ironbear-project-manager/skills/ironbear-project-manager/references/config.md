@@ -53,5 +53,3 @@ Versions are space-wide, so each name starts with the release unit it belongs to
    Backlog column maps a status (id 10003) the workflow doesn't use. Fix in
    Board settings > Columns: Reported to Backlog/To Do, In Progress to In
    Progress, Closed to Done.
-3. Component descriptions are empty in Jira. `components.md` holds drafts to
-   paste in; until then the skill matches against that file.
