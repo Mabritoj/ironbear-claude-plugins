@@ -1,0 +1,8 @@
+{
+  "name": "lambda-service-layers",
+  "description": "Convert an AWS Lambda handler to a layered structure: a thin web layer, one orchestrator per route, domain services, and a data layer, with architecture and routing-parity tests.",
+  "version": "0.1.0",
+  "author": {
+    "name": "IronBEAR"
+  }
+}
