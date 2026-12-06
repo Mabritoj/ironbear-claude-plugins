@@ -101,9 +101,23 @@ and shipping.
 4. Plan table, approve, transition. The response reports the status each item
    actually landed in.
 
-### F. Hygiene sweep (on request)
+### F. Grooming and hygiene sweep (on request)
 
-Search with JQL and report, without changing anything until approved:
+For the whole space, or anything more than a handful of items, spawn the
+`backlog-groomer` agent (it ships with this plugin) and pass the scope the user
+named (whole space, a component, an epic or a release). It is read-only and
+returns setup findings, a plan table and a JSON apply payload. Then:
+
+1. Show the user the setup findings and the plan table, including the
+   "Needs your input" list. Don't re-run the checks yourself.
+2. Let the user approve all, some rows (by number) or none, and edit values.
+3. Apply only the approved rows from the payload, in table order: version
+   renames first, then field edits, then parent links. Destructive-tier calls
+   (versions) follow the same approval.
+4. Report what was applied, what failed and what was skipped.
+
+For a quick check of a few items without the agent, search with JQL and
+report, without changing anything until approved:
 - open stories with no points
 - open stories or bugs with no component, or no parent where an epic fits
 - bugs or epics that carry points (should be cleared)
