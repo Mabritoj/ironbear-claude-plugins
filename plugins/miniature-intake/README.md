@@ -10,7 +10,8 @@ Two skills, split by what the mini is for:
 
 - `skills/display-mini-intake/`: minis painted for display and fun, such as
   limited editions, character pieces and busts. One page per mini under
-  **Display Minis**.
+  **Display Minis**, grouped beneath a page per publisher (`Display Minis:
+  <publisher>`). Each sheet has a Models table with one row per mini.
 - `skills/game-mini-intake/`: minis from board games and non-Warhammer
   miniature games. One page per board game, or one page per faction for
   miniature games with factions, under **Game Minis**.

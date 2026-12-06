@@ -17,11 +17,12 @@ Turn a photo of a miniature bought for display into a sheet in Confluence, pre-f
   - Game Minis hub: page `51904554` (used by `game-mini-intake`)
   - Warhammer root: page `49348609` (used by `warhammer-box-intake`)
 
-Every display sheet lives directly under the Display Minis hub. Both people share the hub; ownership comes from the sheet's **Owner** field, not from where it sits. Never create anything in the Paints database. If an ID no longer resolves, search the space by title before giving up.
+Every display sheet lives under a **publisher group page**, and every group page lives directly under the Display Minis hub. Group pages are titled `Display Minis: <publisher>` (for example `Display Minis: Wyrd`). Publishers with only one sheet share `Display Minis: Other Publishers`. The Template sits directly under the hub. Both people share the hub; ownership comes from the sheet's **Owner** field, not from where it sits. Never create anything in the Paints database. If an ID no longer resolves, search the space by title before giving up.
 
 ## Labels
 
 - Display sheet: `display-mini` only. No status labels.
+- Publisher group pages: no label, so they never match `display-mini` searches.
 - Never label template pages.
 
 ## Unique titles
@@ -68,6 +69,8 @@ In one message, present:
 - The product identified, and which version if several exist
 - Owner and painter
 - The proposed page title
+- The publisher group page it will go under, and whether it already exists
+- The proposed Models rows: one per mini, from the product contents. Say which names are confirmed and which are assumed
 - Any duplicate found, and whether to create another sheet anyway
 
 Do not create or change any page until this is confirmed.
@@ -76,15 +79,26 @@ Do not create or change any page until this is confirmed.
 
 1. Read the live template `51839080` as HTML with `getConfluenceContent`.
 2. Fill the Details table and keep the rest of the structure intact. Keep the two column headings (Photo, Details) at the top; do not add anything above them.
-3. Create the page under `51576959` with `contentWidth: "max"`. Do not carry over `data-width` or breakout attributes from the template.
-4. Add the label `display-mini`.
-5. Read the page back. If any table has a narrow fixed `data-width`, set it to `4000` with a `setAttrs` edit.
+3. Find the publisher group page: search `parent = 51576959 and title = "Display Minis: <publisher>"`. If none exists and the publisher already has another sheet in `Display Minis: Other Publishers`, create the group page under `51576959` (plain text intro, no label), then move the existing sheet and the new one beneath it with `moveConfluenceContent` (`position: append`). If none exists and the publisher has no other sheet, use `Display Minis: Other Publishers`. Take the publisher from the sheet's **Publisher** field, with Games Workshop and Forge World together under `Display Minis: Games Workshop`.
+4. Create the page under the group page with `contentWidth: "max"`. Do not carry over `data-width` or breakout attributes from the template.
+5. Add the label `display-mini`.
+6. Read the page back. If any table has a narrow fixed `data-width`, set it to `4000` with a `setAttrs` edit.
 
 ## What to fill vs. leave
 
-**Fill:** Name, Owner, Painter, Publisher, Product Line, Edition, Contents, Material, Scale / Base, Product Code (leave the placeholder if none can be confirmed), Hobby Status `1 UNBUILT`.
+**Fill:** Name, Owner, Painter, Publisher, Product Line, Edition, Contents, Material, Scale / Base, Product Code (leave the placeholder if none can be confirmed), Hobby Status `1 UNBUILT`, and the Models table (below).
 
 **Leave as placeholders:** Photo, Display Plans, Notes, and the Colour scheme (see below).
+
+## Models
+
+Every sheet lists its minis in the Models table, one row per mini, set or box based. Columns: #, Model, Notes, Status.
+
+- One row per physical mini. A pack of 7 gets 7 rows. Bases, chairs, cards and other non-mini parts are not rows. Mention them in Notes if useful.
+- If the contents list the minis by name, use those names. If they do not, use the names the owner gave. If neither exists, add one row for the whole product and say in Notes that the count is not confirmed.
+- Mark assumed names in Notes (for example `Per the listing, not confirmed from the box`). Never invent names.
+- Each row's Status uses the same lozenge and stages as Hobby Status, starting at `1 UNBUILT` unless the owner says otherwise. When the owner says some are built, set those rows individually.
+- The Hobby Status field in Details is the sheet-level summary: the least advanced stage among the rows, or the stage all rows share.
 
 ## Colour scheme
 
@@ -112,7 +126,7 @@ The search index can lag a minute or two behind recent edits.
 ## Updating hobby status
 
 1. Find the sheet and confirm it on its Name and Owner fields. If several match, ask which one.
-2. Replace the Hobby Status lozenge with exactly one of:
+2. If the sheet has several Models rows and the owner is talking about only some of them, update those rows' Status lozenges, then refresh the Details Hobby Status to match. Otherwise replace the Hobby Status lozenge with exactly one of:
 
    | Stage | Colour |
    |---|---|
@@ -129,7 +143,8 @@ The search index can lag a minute or two behind recent edits.
 
 Reply with:
 
-- Owner, painter, and a link to every page created
+- Owner, painter, and a link to every page created, including any publisher group page
+- Which group page each sheet went under
 - Anything that could not be confirmed (edition, contents, product code) and why
 - Paints flagged as not in the Paints database
 - What is left to fill in: photo, display plans, and the colour scheme (noting whose it is)
