@@ -7,7 +7,7 @@ use Jira's values and tell the user this file needs an update.
 
 - Key: `IRB`, name: IronBEAR, company-managed (classic) software space
 - Board: `IRB board`, id 2, Kanban
-- The site's cloudId is resolved at runtime, not stored here (this repo is public)
+- The site's cloudId is resolved at runtime, not stored here (this plugin is published publicly)
 
 ## Work types
 
@@ -39,7 +39,7 @@ Versions are space-wide, so each name starts with the release unit it belongs to
 | filacrypt-web, filacrypt-api, filacrypt-chat, filacrypt-infra | `filacrypt-` | `filacrypt-1.1.0` |
 | ironbear-site | `ironbear-site-` | `ironbear-site-1.0.0` |
 | agentcore-gateway | `agentcore-gateway-` | `agentcore-gateway-0.2.0` |
-| agentcore-consumers | `<consumer repo>-` | `nanobanana-0.1.0` |
+| agentcore-consumers | `<consumer name>-` | `nanobanana-0.1.0` |
 | claude-plugins | `<plugin name>-` (each plugin versions separately, matching its plugin.json) | `aws-sam-0.2.0` |
 | xeneon-widgets | `<widget>-widget-` | `prusa-widget-1.1.0` |
 

@@ -19,8 +19,8 @@ Look up the latest version with the same prefix (released or not) and bump:
 | Any Story (new behaviour) | minor |
 | Bugs and non-behaviour stories only (`tech-debt`, `docs`, `testing`, `dependencies`) | patch |
 
-The first version for a prefix is `0.1.0` unless the repo already ships a
-version number (for example a plugin.json `version`), in which case continue
+The first version for a prefix is `0.1.0` unless the project already has a
+version number (for example a plugin's plugin.json `version`), in which case continue
 from that number. When the bump is ambiguous, show both options in the plan.
 
 ## Lifecycle

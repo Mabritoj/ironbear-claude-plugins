@@ -30,10 +30,10 @@ calendar time.
 - **Guessed points are marked as guesses** in the plan table, with the one-line
   reason, so the user can correct them before anything is written.
 
-## Sizing hints for these repos
+## Sizing hints
 
 - Single Lambda handler change with tests: usually 1.
-- New endpoint (handler, OpenAPI entry, client in website/api, tests): usually 2.
+- New endpoint (handler, OpenAPI entry, frontend API client, tests): usually 2.
 - New frontend feature folder with API wiring: usually 5.
 - New SAM nested stack or Cognito/CloudFront change with a deploy to verify: 2 to 5 (infra risk).
 - New skill or plugin reference file: 1. New plugin with evals: 5.

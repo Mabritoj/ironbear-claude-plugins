@@ -1,6 +1,6 @@
 ---
 name: ironbear-project-manager
-description: Plan and manage work in the IronBEAR Jira space (key IRB) through the Atlassian MCP. Creates epics, stories and bugs with the right component, labels, story points, parent epic and fix version; collects full bug reports; creates, fills and releases versioned releases; and moves work items through the workflow. Use this skill whenever the user wants to add, break down, triage, estimate, tag, move, close or release Jira work for their personal repos (Filacrypt, IronBEAR site, AgentCore, Claude plugins, Xeneon widgets), even if they only say "add a ticket", "log a bug", "what's left in the release" or "ship filacrypt 1.2".
+description: Plan and manage work in the IronBEAR Jira space (key IRB) through the Atlassian MCP. Creates epics, stories and bugs with the right component, labels, story points, parent epic and fix version; collects full bug reports; creates, fills and releases versioned releases; and moves work items through the workflow. Use this skill whenever the user wants to add, break down, triage, estimate, tag, move, close or release Jira work for the IronBEAR projects (Filacrypt, IronBEAR site, AgentCore, Claude plugins, Xeneon widgets), even if they only say "add a ticket", "log a bug", "what's left in the release" or "ship filacrypt 1.2".
 ---
 
 # IronBEAR project manager
@@ -61,7 +61,7 @@ config, labels, story points and templates.
    - **Labels**: zero to three from `labels.yaml`, following its `signals`,
      `applies_to` and `excludes`.
    - **Story points**: per `story-points.md`. Epics get no points.
-   - **Parent**: an existing open epic in the same repo when one fits; search
+   - **Parent**: an existing open epic for the same project (same component or release prefix) when one fits; search
      before proposing a new epic.
    - **Fix version**: only if the user names a release, or an unreleased version
      with that component's prefix is clearly the target. Otherwise leave empty

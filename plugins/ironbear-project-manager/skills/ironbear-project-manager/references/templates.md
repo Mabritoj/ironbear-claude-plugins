@@ -18,11 +18,9 @@ are written as "Not captured".
 
 ## Done when
 - <observable check>
-
-Repo: <owner/repo>
 ```
 
-Summary style: `<Repo> - <outcome>`, for example `Filacrypt - Refactor to service layers`.
+Summary style: `<Project> - <outcome>`, for example `Filacrypt - Refactor to service layers`.
 
 ## Story
 
