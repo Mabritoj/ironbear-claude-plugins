@@ -1,0 +1,8 @@
+{
+  "name": "paint-inventory-intake",
+  "description": "Add or update hobby paints in the IronBEAR Paints database in Confluence from a paintRack export, a typed list or a photo, for Nicole, Jonathan or both (shared), using the Paint Lines database for Type and Airbrush Ready.",
+  "version": "0.1.0",
+  "author": {
+    "name": "IronBEAR"
+  }
+}
