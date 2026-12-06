@@ -62,7 +62,13 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
   rules, or a `plugin:` / `widget:` family label missing on a claude-plugins /
   xeneon-widgets item.
 - I4 Summary doesn't follow the template style for its type (only flag clearly
-  vague ones like "fix stuff"; propose a rewrite).
+  vague ones like "fix stuff"; propose a rewrite). A consistent
+  `<Area> - <epic theme>` pattern across an epic's stories is not a finding.
+- I5 Story with an empty description. Propose the minimal description from
+  `templates.md` ("Every item gets a description"): a one-sentence Goal built
+  from the summary and the parent epic, marked as a guess. Put it in the plan
+  table as a normal row, not under "Needs your input" because detail is thin.
+  Epics are covered by H3 and bugs by B1.
 
 ### Points
 - P1 Story with no points. Propose an estimate from `story-points.md`, marked
@@ -79,7 +85,9 @@ You audit the IronBEAR Jira space and propose fixes. You never change Jira.
   Propose the parent (guess).
 - H2 Epic with no children. Propose a breakdown only as a one-line note; the
   main session runs the breakdown workflow if the user wants it.
-- H3 Epic missing the Outcome / Done when sections from the template.
+- H3 Epic missing the Outcome / Done when sections from the template, or with
+  an empty description. Propose the epic description from `templates.md`
+  (Outcome, Scope listing each child key, Done when), marked as a guess.
 
 ### Releases
 - R1 Version name not `<prefix><major>.<minor>.<patch>` per `config.md` and
@@ -136,7 +144,9 @@ table row, using the row numbers:
 ]
 ```
 
-Use the field shapes in `jira-operations.md`. Points always go in
+Use the field shapes in `jira-operations.md`. Set `fixVersions` by version id
+(`[{"id": "10000"}]`) so the rows still work when a rename in the same batch
+is approved or skipped. Points always go in
 `customfield_10043`. If the item reads show the field isn't editable, put the
 row under "Needs your input" with the screen fix instead.
 

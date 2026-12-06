@@ -68,7 +68,9 @@ config, labels, story points and templates.
    - **Fix version**: only if the user names a release, or an unreleased version
      with that component's prefix is clearly the target. Otherwise leave empty
      (the Kanban rule is: set it when work reaches review or done).
-   - **Description**: from the matching template in `templates.md`.
+   - **Description**: from the matching template in `templates.md`. Never
+     empty: with little detail from the user, write the minimal description
+     ("Every item gets a description" in `templates.md`) and mark it as a guess.
 3. Show the plan table (see format below). Mark every value that was a guess.
 4. On approval, create items in order: epics first, then children with `parent`.
 5. Report keys and links.
@@ -122,6 +124,7 @@ For a quick check of a few items without the agent, search with JQL and
 report, without changing anything until approved:
 - open stories with no points
 - open stories or bugs with no component, or no parent where an epic fits
+- open stories or epics with an empty description (`description is EMPTY`)
 - bugs or epics that carry points (should be cleared)
 - epics that carry a fix version but whose children don't
 - items with a fix version whose version is already released

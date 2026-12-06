@@ -49,6 +49,9 @@ Primary read tools: `getJiraIssue`, `searchJiraIssuesUsingJql`.
 
 - `components`: `[{"name": "filacrypt-api"}]`
 - `fixVersions` / `versions` (Affects versions): `[{"name": "filacrypt-1.1.0"}]`
+  or by id, `[{"id": "10000"}]`. Use the id when the same batch renames the
+  version, so the edit doesn't depend on the rename.
+- `description`: a Markdown string (the default `contentFormat`)
 - `labels`: `["tech-debt", "infra"]`
 - `parent`: `{"key": "IRB-1"}`
 - story points: `{"customfield_10043": 2}` (Story Points; never `customfield_10016`)
