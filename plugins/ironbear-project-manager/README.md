@@ -19,7 +19,15 @@ The Atlassian MCP (Rovo) connected with read-write Jira access.
 
 ## What's in here
 
-One skill, `skills/ironbear-project-manager/`:
+One skill, `skills/ironbear-project-manager/`, and one agent,
+`agents/backlog-groomer.md`.
+
+The agent is a read-only sweep of the space (or one component, epic or release).
+It returns setup problems, a numbered change plan and an apply payload; the
+skill applies only the rows you approve. Ask for it with something like
+"groom the backlog" or "audit the filacrypt release".
+
+Skill files:
 
 | File | Purpose |
 |---|---|
