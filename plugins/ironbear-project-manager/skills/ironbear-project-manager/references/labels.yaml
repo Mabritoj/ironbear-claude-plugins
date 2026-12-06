@@ -1,0 +1,77 @@
+# Label library for the IronBEAR space.
+#
+# Labels describe the KIND of work; components describe WHERE it lives.
+# Rules for the skill:
+#   - Pick 0 to 3 labels per item. Zero is fine for an ordinary feature story.
+#   - Only use labels listed here. Propose additions to the user instead of
+#     inventing them; once approved, add them to this file.
+#   - applies_to limits which work types may carry the label.
+#   - signals are words, paths or situations in the request that suggest it.
+#   - excludes lists labels that must not appear together with it.
+#   - Families (plugin:*, widget:*) take exactly one value from `values`.
+
+labels:
+  - name: infra
+    description: Changes to SAM/CloudFormation resources, IAM, networking, domains, or AWS service configuration.
+    applies_to: [Story, Bug]
+    signals: [template.yaml, infrastructure/, IAM, CloudFront, DynamoDB table, Cognito pool, SES, Route53, stack, nested stack]
+
+  - name: security
+    description: Fixes or hardening for auth, permissions, secrets, input validation, or exposure of data.
+    applies_to: [Story, Bug]
+    signals: [authorizer, JWT, token, permission, secret, CORS, XSS, injection, leaked, least privilege, Cedar policy]
+    excludes: [tech-debt]
+
+  - name: ci-cd
+    description: Build, test and deploy automation.
+    applies_to: [Story, Bug]
+    signals: [CodePipeline, buildspec, GitHub Actions, sam deploy, deploy script, pipeline, lint in CI]
+
+  - name: docs
+    description: README, CLAUDE.md, deployment guides, API docs, skill reference files. Use alone when the item is documentation only.
+    applies_to: [Story]
+    signals: [README, docs/, CLAUDE.md, openapi.yaml description, guide, walkthrough]
+
+  - name: tech-debt
+    description: Refactors and cleanups with no user-facing behaviour change.
+    applies_to: [Story]
+    signals: [refactor, service layer, cleanup, rename, dedupe, migrate off, upgrade internals]
+    excludes: [security]
+
+  - name: spike
+    description: Time-boxed investigation that produces a decision or a follow-up item, not shipped code. Usually no fix version.
+    applies_to: [Story]
+    signals: [investigate, evaluate, research, prototype, figure out, compare options]
+
+  - name: breaking
+    description: Changes that break an API, data shape, config or install path for existing users. Forces a major version bump.
+    applies_to: [Story, Bug]
+    signals: [breaking change, migration required, remove endpoint, rename field, schema change]
+
+  - name: dependencies
+    description: Package or runtime upgrades (npm, Node version, SDKs).
+    applies_to: [Story, Bug]
+    signals: [npm update, bump, Node 24, dependabot, package-lock, SDK version]
+
+  - name: testing
+    description: Adding or fixing tests, evals or test infrastructure without changing behaviour.
+    applies_to: [Story]
+    signals: [jest, vitest, test coverage, evals/, graders, fixture, mock]
+
+  - name: ux
+    description: Visual or interaction changes a user would notice in the UI.
+    applies_to: [Story, Bug]
+    signals: [layout, design system, responsive, accessibility, a11y, focus ring, dark mode, copy change]
+
+families:
+  - name: plugin
+    description: Which plugin in ironbear-claude-plugins. Use on every claude-plugins item.
+    applies_to: [Epic, Story, Bug]
+    values: [aws-sam, building-icue-widgets, agentcore-consumer, react-design-system, lambda-service-layers, ironbear-project-manager]
+    format: "plugin:<value>"
+
+  - name: widget
+    description: Which Xeneon widget. Use on every xeneon-widgets item.
+    applies_to: [Epic, Story, Bug]
+    values: [prusa, claude-usage]
+    format: "widget:<value>"

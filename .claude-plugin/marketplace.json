@@ -30,6 +30,11 @@
       "name": "lambda-service-layers",
       "description": "Convert an AWS Lambda handler to a layered structure (thin web layer, one orchestrator per route, domain services, data layer) with architecture and routing-parity tests.",
       "source": "./plugins/lambda-service-layers"
+    },
+    {
+      "name": "ironbear-project-manager",
+      "description": "Jira project management for the IronBEAR space: create and tag epics, stories and bugs, story points, versioned releases and transitions via the Atlassian MCP.",
+      "source": "./plugins/ironbear-project-manager"
     }
   ]
 }
