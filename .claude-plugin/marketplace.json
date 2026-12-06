@@ -32,6 +32,11 @@
       "source": "./plugins/lambda-service-layers"
     },
     {
+      "name": "ironbear-project-manager",
+      "description": "Jira project management for the IronBEAR space: create and tag epics, stories and bugs, story points, versioned releases and transitions via the Atlassian MCP.",
+      "source": "./plugins/ironbear-project-manager"
+    },
+    {
       "name": "warhammer-box-intake",
       "description": "Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, check who owns a unit or kit, and update hobby status.",
       "source": "./plugins/warhammer-box-intake"
