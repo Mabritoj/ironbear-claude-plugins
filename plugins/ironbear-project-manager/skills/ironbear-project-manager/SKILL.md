@@ -32,8 +32,9 @@ config, labels, story points and templates.
    components (with descriptions), work types, statuses and versions from Jira.
    The files in `references/` are defaults and fallbacks; live Jira wins when
    they disagree, and the disagreement is mentioned to the user.
-3. **Only real values.** Component names, version names, status names and the
-   story points field ID come from Jira lookups, never from memory. Labels come
+3. **Only real values.** Component names, version names and status names come from
+   Jira lookups, never from memory. Story points always use `customfield_10043`
+   (see `story-points.md`). Labels come
    from `labels.yaml`; a label that is not in the library is proposed to the user
    as a library addition, not silently invented.
 4. **Fix versions go on stories and bugs.** An epic gets a fix version only
@@ -49,7 +50,8 @@ config, labels, story points and templates.
 
 ### A. Create work items (single or batch)
 
-1. Read live components, versions and (once per session) the story points field ID.
+1. Read live components and versions, and (once per session) confirm Story Points
+   (`customfield_10043`) is editable on Stories.
 2. For each requested item, decide:
    - **Type**: Epic (multi-week outcome, gets children), Story (a deliverable
      change), Bug (something that worked or should work and doesn't). There is

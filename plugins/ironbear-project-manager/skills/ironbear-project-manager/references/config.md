@@ -45,11 +45,12 @@ Versions are space-wide, so each name starts with the release unit it belongs to
 
 ## Known issues (as of the snapshot)
 
-1. **Story points are on the wrong screen.** The Story view shows a "Story
-   Points" field, but it is not on the Story create or edit screen, so it can't
-   be set. The Bug create screen does have "Story point estimate"
-   (customfield_10016). Fix in Space settings > Screens: add the points field to
-   the Story create and edit screens, and remove it from the Bug screen.
+1. **Story points screens.** The points field is Story Points
+   (`customfield_10043`); it is on the Story layout but not on the Story create
+   or edit screen, so it can't be set through the API. The Bug create screen has
+   the other field, Story point estimate (`customfield_10016`), which is not
+   used. Fix in Space settings > Screens: add `customfield_10043` to the Story
+   create and edit screens, and remove `customfield_10016` from the Bug screen.
 2. **Board columns don't map the workflow.** Reported and Closed are not mapped
    to any column, so new and closed items don't appear on the board, and the
    Backlog column maps a status (id 10003) the workflow doesn't use. Fix in
