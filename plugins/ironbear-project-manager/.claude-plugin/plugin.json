@@ -1,7 +1,7 @@
 {
   "name": "ironbear-project-manager",
   "description": "Jira project management for the IronBEAR space: create and tag epics, stories and bugs, estimate story points, manage versioned releases, and move work through the workflow via the Atlassian MCP.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "IronBEAR"
   }
