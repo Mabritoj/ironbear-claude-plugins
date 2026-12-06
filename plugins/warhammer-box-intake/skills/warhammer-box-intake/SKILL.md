@@ -10,18 +10,20 @@ Turn a photo of a new Warhammer box (single unit kit, Combat Patrol, Spearhead, 
 ## Confluence locations
 
 - Site cloudId: `f08c734a-f686-438d-b70b-4a907b06da2b` (rasnetics.atlassian.net), space key `IronBEAR`, space id `6094890`
-- Warhammer root (shared hub): page `49348609`
-  - Jonathan's Warhammer: page `51544065`
-    - Unassigned kits (Jonathan): page `49381377`
-  - Nicole's Warhammer: page `51576833`
-    - Unassigned kits (Nicole): page `51511298`
-  - Warhammer Templates (shared): page `49414145`
-    - Template: WH Army `49446913`
-    - Template: WH Army List `49381394`
-    - Template: WH 40K Unit Sheet `48922626`
-    - Template: WH AoS Unit Sheet `49315842`
+- Miniature Painting (top-level hub for all hobby content): page `51642422`
+  - Paints (household paint database, not used by this skill): database `51839030`
+  - Warhammer root (shared hub): page `49348609`
+    - Jonathan's Warhammer: page `51544065`
+      - Unassigned kits (Jonathan): page `49381377`
+    - Nicole's Warhammer: page `51576833`
+      - Unassigned kits (Nicole): page `51511298`
+    - Warhammer Templates (shared): page `49414145`
+      - Template: WH Army `49446913`
+      - Template: WH Army List `49381394`
+      - Template: WH 40K Unit Sheet `48922626`
+      - Template: WH AoS Unit Sheet `49315842`
 
-Both collections use the same schema and templates. Armies and unit sheets always live inside one person's collection, never directly under the Warhammer root. If an ID no longer resolves, search the space by title before giving up.
+Both collections use the same schema and templates. Armies and unit sheets always live inside one person's collection, never directly under the Warhammer root or the Miniature Painting hub. Do not create anything in the Paints database; it is maintained separately. If an ID no longer resolves, search the space by title before giving up.
 
 ## Labels
 
