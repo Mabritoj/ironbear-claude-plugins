@@ -30,6 +30,11 @@
       "name": "lambda-service-layers",
       "description": "Convert an AWS Lambda handler to a layered structure (thin web layer, one orchestrator per route, domain services, data layer) with architecture and routing-parity tests.",
       "source": "./plugins/lambda-service-layers"
+    },
+    {
+      "name": "warhammer-box-intake",
+      "description": "Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, check who owns a unit or kit, and update hobby status.",
+      "source": "./plugins/warhammer-box-intake"
     }
   ]
 }
