@@ -45,6 +45,11 @@
       "name": "paint-inventory-intake",
       "description": "Add or update hobby paints in the IronBEAR Confluence Paints database from a paintRack export, list or photo, using the Paint Lines database for Type and Airbrush Ready.",
       "source": "./plugins/paint-inventory-intake"
+    },
+    {
+      "name": "miniature-intake",
+      "description": "Catalog non-Warhammer miniatures into the IronBEAR Confluence Miniature Painting section: display pieces and board game or miniature game minis, ownership checks and hobby status. Hands 40K and AoS to warhammer-box-intake.",
+      "source": "./plugins/miniature-intake"
     }
   ]
 }

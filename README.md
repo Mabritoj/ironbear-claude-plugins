@@ -26,6 +26,7 @@ Then run the install command for whichever plugin you want from the table below.
 | [`ironbear-project-manager`](plugins/ironbear-project-manager) | Jira project management for the IronBEAR space: create and tag epics, stories and bugs, story points, versioned releases and transitions via the Atlassian MCP. | Skill, Agent | `claude plugin install ironbear-project-manager@ironbear-plugins` |
 | [`warhammer-box-intake`](plugins/warhammer-box-intake) | Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, check who owns a unit or kit, and update hobby status. | Skill | `claude plugin install warhammer-box-intake@ironbear-plugins` |
 | [`paint-inventory-intake`](plugins/paint-inventory-intake) | Add or update hobby paints in the IronBEAR Confluence Paints database from a paintRack export, list or photo, using the Paint Lines database for Type and Airbrush Ready. | Skill | `claude plugin install paint-inventory-intake@ironbear-plugins` |
+| [`miniature-intake`](plugins/miniature-intake) | Catalog non-Warhammer miniatures into the IronBEAR Confluence Miniature Painting section: display pieces and board game or miniature game minis, ownership checks and hobby status. Hands 40K and AoS to warhammer-box-intake. | Skills | `claude plugin install miniature-intake@ironbear-plugins` |
 
 `plugins/_template/` is also present but is a starter scaffold, not an
 installable plugin — see [Adding a new plugin](#adding-a-new-plugin).
