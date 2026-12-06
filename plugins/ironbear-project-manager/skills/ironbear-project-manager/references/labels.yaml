@@ -67,7 +67,7 @@ families:
   - name: plugin
     description: Which plugin in ironbear-claude-plugins. Use on every claude-plugins item.
     applies_to: [Epic, Story, Bug]
-    values: [aws-sam, building-icue-widgets, agentcore-consumer, react-design-system, lambda-service-layers, ironbear-project-manager]
+    values: [aws-sam, building-icue-widgets, agentcore-consumer, react-design-system, lambda-service-layers, ironbear-project-manager, warhammer-box-intake]
     format: "plugin:<value>"
 
   - name: widget
