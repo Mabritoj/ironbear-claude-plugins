@@ -40,6 +40,11 @@
       "name": "warhammer-box-intake",
       "description": "Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, check who owns a unit or kit, and update hobby status.",
       "source": "./plugins/warhammer-box-intake"
+    },
+    {
+      "name": "miniature-intake",
+      "description": "Catalog non-Warhammer miniatures into the IronBEAR Confluence Miniature Painting section: display pieces and board game or miniature game minis, ownership checks and hobby status. Hands 40K and AoS to warhammer-box-intake.",
+      "source": "./plugins/miniature-intake"
     }
   ]
 }
