@@ -1,7 +1,7 @@
 {
   "name": "warhammer-box-intake",
   "description": "Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, answer whether Jonathan or Nicole owns a unit or kit, and update a unit's hobby status.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "IronBEAR"
   }
