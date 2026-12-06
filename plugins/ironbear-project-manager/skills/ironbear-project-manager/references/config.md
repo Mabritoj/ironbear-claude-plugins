@@ -15,7 +15,7 @@ use Jira's values and tell the user this file needs an update.
 |---|---|---|
 | Epic | Multi-week outcome with child items | No |
 | Story | Any deliverable change, including chores | Yes |
-| Bug | Defect in shipped or in-progress behaviour | Yes |
+| Bug | Defect in shipped or in-progress behaviour | No |
 
 There is no Task or Sub-task type.
 
@@ -45,9 +45,11 @@ Versions are space-wide, so each name starts with the release unit it belongs to
 
 ## Known issues (as of the snapshot)
 
-1. **Story points field is not on the Story or Bug create screen.** Add the
-   standard Story Points field to the screens used by Story and Bug (Space
-   settings > Screens). Until then, points can't be set at create time.
+1. **Story points are on the wrong screen.** The Story view shows a "Story
+   Points" field, but it is not on the Story create or edit screen, so it can't
+   be set. The Bug create screen does have "Story point estimate"
+   (customfield_10016). Fix in Space settings > Screens: add the points field to
+   the Story create and edit screens, and remove it from the Bug screen.
 2. **Board columns don't map the workflow.** Reported and Closed are not mapped
    to any column, so new and closed items don't appear on the board, and the
    Backlog column maps a status (id 10003) the workflow doesn't use. Fix in

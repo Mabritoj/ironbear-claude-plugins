@@ -38,7 +38,7 @@ release; at planning time only when the user names the release.
 ### 3. Readiness check (before shipping)
 Report, from a JQL search on `fixVersion = "<name>"`:
 - items not yet Closed, grouped by status
-- items with no points or no component
+- stories with no points, and any item with no component
 - epics in the version whose children aren't in it (or the reverse)
 - Bugs with `Affects versions` equal to this version that are still open
 

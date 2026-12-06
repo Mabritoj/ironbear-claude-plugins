@@ -1,6 +1,6 @@
 ---
 name: ironbear-project-manager
-description: Plan and manage work in the IronBEAR Jira space (key IRB) through the Atlassian MCP. Creates epics, stories and bugs with the right component, labels, story points, parent epic and fix version; collects full bug reports; creates, fills and releases versioned releases; and moves work items through the workflow. Use this skill whenever the user wants to add, break down, triage, estimate, tag, move, close or release Jira work for the IronBEAR projects (Filacrypt, IronBEAR site, AgentCore, Claude plugins, Xeneon widgets), even if they only say "add a ticket", "log a bug", "what's left in the release" or "ship filacrypt 1.2".
+description: Plan and manage work in the IronBEAR Jira space (key IRB) through the Atlassian MCP. Creates epics, stories and bugs with the right component, labels, story points (stories only), parent epic and fix version; collects full bug reports; creates, fills and releases versioned releases; and moves work items through the workflow. Use this skill whenever the user wants to add, break down, triage, estimate, tag, move, close or release Jira work for the IronBEAR projects (Filacrypt, IronBEAR site, AgentCore, Claude plugins, Xeneon widgets), even if they only say "add a ticket", "log a bug", "what's left in the release" or "ship filacrypt 1.2".
 ---
 
 # IronBEAR project manager
@@ -60,7 +60,7 @@ config, labels, story points and templates.
      component per item; if work truly spans two, split it into two items.
    - **Labels**: zero to three from `labels.yaml`, following its `signals`,
      `applies_to` and `excludes`.
-   - **Story points**: per `story-points.md`. Epics get no points.
+   - **Story points**: Stories only, per `story-points.md`. Epics and Bugs never get points.
    - **Parent**: an existing open epic for the same project (same component or release prefix) when one fits; search
      before proposing a new epic.
    - **Fix version**: only if the user names a release, or an unreleased version
@@ -104,7 +104,9 @@ and shipping.
 ### F. Hygiene sweep (on request)
 
 Search with JQL and report, without changing anything until approved:
-- open stories or bugs with no component, no points, or no parent where an epic fits
+- open stories with no points
+- open stories or bugs with no component, or no parent where an epic fits
+- bugs or epics that carry points (should be cleared)
 - epics that carry a fix version but whose children don't
 - items with a fix version whose version is already released
 - items in a status that the board does not show (see `config.md`, known issues)
@@ -115,6 +117,7 @@ Search with JQL and report, without changing anything until approved:
 | # | Action | Type | Summary | Component | Labels | Pts | Parent | Fix version |
 |---|--------|------|---------|-----------|--------|-----|--------|-------------|
 | 1 | create | Story | Move spool handlers to service layer | filacrypt-api | tech-debt | 2 | IRB-1 | filacrypt-1.1.0 |
+| 2 | create | Bug | Scan spool: NFC read fails after tag rewrite | filacrypt-web | | - | | |
 ```
 
 Below the table: one line per guessed value ("Pts 2 is a guess: no size given")
@@ -123,9 +126,9 @@ and any library additions being proposed. For transitions, use columns
 
 ## When something is missing
 
-- Story points field not on the create screen: say so and give the fix
-  (`config.md`, known issues). Create the item without points only if the user
-  agrees, and list it in the report as needing an estimate.
+- Story points field not on the Story create or edit screen: say so and give the
+  fix (`config.md`, known issues). Create the story without points only if the
+  user agrees, and list it in the report as needing an estimate.
 - A component the request clearly needs does not exist: propose it with a
   description draft in the same `Covers: ... Not: ...` format as the existing
   ones (Jira limits descriptions to about 255 characters). Components can't be

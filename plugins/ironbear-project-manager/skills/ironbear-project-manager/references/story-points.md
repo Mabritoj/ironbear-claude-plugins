@@ -1,7 +1,9 @@
 # Story points
 
+**Only Stories are estimated.** Epics and Bugs never get points.
+
 Field: the standard **Story Points** field. Find its ID at runtime with
-`getJiraIssueTypeMetaWithFields` (`requiredFieldsOnly: false`) for Story and Bug,
+`getJiraIssueTypeMetaWithFields` (`requiredFieldsOnly: false`) for the Story type,
 matching the field name "Story Points" (or "Story point estimate"). Cache the ID
 for the session. Never hardcode it.
 
@@ -21,9 +23,9 @@ calendar time.
 
 - **Round up** between steps: 4 days is a 5, half a day is a 1.
 - **Epics get no points.** Their size is the sum of their children.
-- **Bugs get points** once the cause is roughly known. A bug with an unknown
-  cause gets a 1-point `spike` story to investigate, or a 2 if the user prefers
-  to estimate the bug directly.
+- **Bugs get no points.** If fixing a bug turns out to be real work (more than
+  about a day, or a redesign), propose a linked Story for the fix and estimate
+  that. A bug whose cause is unknown can get a linked 1-point `spike` story.
 - **Spikes** are 1 or 2, time-boxed. A spike never gets 5 or 7.
 - **A 7 is a signal, not an estimate.** When proposing a 7, also propose the
   split in the same plan table.
