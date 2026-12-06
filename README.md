@@ -24,6 +24,7 @@ Then run the install command for whichever plugin you want from the table below.
 | [`react-design-system`](plugins/react-design-system) | Build, audit, extend or align a React + TypeScript design system: tokens, themes, primitive components, guardrail tests, Claude Design sync. | Skill, Agent | `claude plugin install react-design-system@ironbear-plugins` |
 | [`lambda-service-layers`](plugins/lambda-service-layers) | Convert an AWS Lambda handler to a layered structure: thin web layer, one orchestrator per route, domain services, data layer, with architecture and routing-parity tests. | Skill | `claude plugin install lambda-service-layers@ironbear-plugins` |
 | [`ironbear-project-manager`](plugins/ironbear-project-manager) | Jira project management for the IronBEAR space: create and tag epics, stories and bugs, story points, versioned releases and transitions via the Atlassian MCP. | Skill | `claude plugin install ironbear-project-manager@ironbear-plugins` |
+| [`warhammer-box-intake`](plugins/warhammer-box-intake) | Catalog Warhammer 40K and Age of Sigmar boxes into the IronBEAR Confluence Warhammer section: intake a box from a photo, check who owns a unit or kit, and update hobby status. | Skill | `claude plugin install warhammer-box-intake@ironbear-plugins` |
 
 `plugins/_template/` is also present but is a starter scaffold, not an
 installable plugin — see [Adding a new plugin](#adding-a-new-plugin).
