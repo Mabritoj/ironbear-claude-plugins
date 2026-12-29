@@ -1,7 +1,7 @@
 {
   "name": "miniature-intake",
   "description": "Catalog non-Warhammer miniatures into the IronBEAR Confluence Miniature Painting section: display pieces and board game or miniature game minis, from a photo. Answers whether Jonathan or Nicole owns a mini, and updates hobby status. Hands 40K and Age of Sigmar boxes to warhammer-box-intake.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "IronBEAR"
   }
