@@ -102,10 +102,19 @@ Every sheet lists its minis in the Models table, one row per mini, set or box ba
 
 ## Colour scheme
 
-Fill it only when the painter dictates a scheme. Never propose one.
+Don't bring up a scheme during intake. Propose one only when the painter asks. Write a scheme to the sheet only once the painter dictates or approves it.
+
+When asked for ideas:
+
+- Offer two or three distinct options and agree on one before writing image prompts or matching paints.
+- Give each option contrast in both warm vs cool and light vs dark, and say where each comes from.
+- Don't build a scheme around glow effects unless asked.
+- Match paints by Hex, not by name, and include the brand. If a paint has no Hex, say the match is unconfirmed.
+
+When filling in the sheet:
 
 - If Jonathan is the painter, leave it as a placeholder. In the finish summary, say it is his to fill in.
-- When a scheme is dictated, add one row per area: Area, Paint, Brush / Airbrush, Notes.
+- When a scheme is dictated or approved, add one row per area: Area, Paint, Brush / Airbrush, Notes.
 - Match every paint against the Paints database (read it as CSV with `getConfluenceContent`, `content_format: "csv"`). Write the paint name as it appears there, linked to the database.
 - If a paint is not in the database, write it as given, add `NOT IN PAINTS DB` in Notes, and list it in the finish summary as a likely gap in the database. Do not add it to the database.
 - If the database marks a paint as airbrush ready and the painter did not say how it is applied, ask.
